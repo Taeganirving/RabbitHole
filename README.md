@@ -37,6 +37,8 @@ Whether you're researching a historical event, exploring a technical subject, or
 - Adjust visual settings through Appearance Studio.
 - Enable or disable the graph background grid.
 
+![Example graph showing navigation from example.org/seed to example.org/soil and example.org/light](assets/graph.svg)
+
 ## Privacy First
 
 RabbitHole is designed around intentional recording.
@@ -45,6 +47,8 @@ RabbitHole is designed around intentional recording.
 
 - Users explicitly start and stop recording.
 - Recording stops when a session is ended.
+- RabbitHole skips browsing in private windows.
+- The extension runs on its own. The experimental backend is disabled and receives no sessions.
 - Research sessions are stored locally using browser extension storage.
 - Different sessions maintain separate navigation histories.
 - Users can delete saved sessions and their recorded events.
@@ -62,7 +66,7 @@ Exported JSON files may contain webpage URLs, titles, and timestamps. Users shou
 | Extension | Firefox WebExtensions |
 | Storage | Browser Storage API |
 | Styling | CSS, Lucide Icons |
-| Experimental Backend | Python, FastAPI |
+| Experimental Backend | Python, FastAPI (disabled) |
 
 The current Firefox extension uses local browser storage and does not require the Python backend to run.
 
@@ -70,7 +74,8 @@ The current Firefox extension uses local browser storage and does not require th
 
 ```text
 RabbitHole/
-├── backend/          # Experimental FastAPI backend
+├── assets/           # Icon and synthetic graph diagram
+├── backend/          # Disabled experimental FastAPI backend
 ├── extension/        # Firefox browser extension
 │   ├── explorer/     # Built React application
 │   ├── background.js # Navigation recording
@@ -81,7 +86,7 @@ RabbitHole/
 │       ├── hooks/
 │       ├── utils/
 │       └── App.tsx
-├── docs/             # Project documentation
+├── tests/            # Node.js tests
 └── README.md
 ```
 
@@ -90,7 +95,7 @@ RabbitHole/
 ### Requirements
 
 - Firefox
-- Node.js and npm
+- Node.js 24 and npm
 - Git
 
 ### 1. Clone the repository
@@ -104,7 +109,7 @@ cd RabbitHole
 
 ```bash
 cd frontend
-npm install
+npm ci
 ```
 
 ### 3. Build the Explorer
@@ -132,19 +137,29 @@ Temporary add-ons are intended for development and must be loaded again after Fi
 3. Click **Start RabbitHole**.
 4. Browse websites as you normally would.
 5. Stop recording when you've finished.
-6. Open the RabbitHole Explorer to visualize your navigation.
+6. Click the RabbitHole toolbar icon, then **Open Explorer**. Firefox switches to the existing Explorer tab in this window when available.
 7. Use the Library to revisit, export, import, or delete sessions.
 
-## Development Status
+## Development status
 
-**RabbitHole is an active portfolio project.**
+**0.4.0 (unreleased)** is for temporary installation in Firefox. Submission to Mozilla Add-ons (AMO) is deferred.
 
-The core MVP includes browsing-session recording, graph visualization, session management, appearance customization, and JSON import/export.
+## Development checks
 
-Future improvements may include more advanced graph layouts, additional research analytics, and expanded cross-browser support.
+From the repository root with Node.js 24, run these checks.
 
-## Built With
+```bash
+cd frontend
+npm ci
+npm run lint
+cd ..
+node --test tests/*.test.mjs
+cd frontend
+npm run build
+```
 
-RabbitHole uses Firefox WebExtensions and the Browser Storage API. The Explorer is built with TypeScript, React, Vite, React Flow, CSS, and Lucide icons.
+After building, check that rebuilding has not changed, removed or added files in the committed `extension/explorer/` directory.
 
-The experimental backend uses Python and FastAPI.
+## License
+
+No license has been selected yet. No permission to reuse this project is granted.

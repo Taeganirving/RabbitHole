@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-labelledby="title">
+  <title id="title">Example browsing session from seed to soil and light</title>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1" fill="#27344c"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#32e6ff"/>
+    </marker>
+  </defs>
+  <rect width="760" height="280" rx="20" fill="#080b14"/>
+  <rect width="760" height="280" rx="20" fill="url(#grid)"/>
+  <g fill="none" stroke="#32e6ff" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M380 92C380 150 205 120 205 181"/>
+    <path d="M380 92C380 150 555 120 555 181"/>
+  </g>
+  <g fill="#101726" stroke="#32e6ff" stroke-width="2">
+    <rect x="245" y="32" width="270" height="60" rx="15"/>
+    <rect x="70" y="185" width="270" height="60" rx="15"/>
+    <rect x="420" y="185" width="270" height="60" rx="15"/>
+  </g>
+  <g fill="#f5f7ff" font-family="monospace" font-size="21" text-anchor="middle">
+    <text x="380" y="69">example.org/seed</text>
+    <text x="205" y="222">example.org/soil</text>
+    <text x="555" y="222">example.org/light</text>
+  </g>
+</svg>
