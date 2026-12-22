@@ -51,7 +51,7 @@ class SessionTitleUpdate(BaseModel):
 app = FastAPI(
     title="RabbitHole API",
     description="Backend engine for RabbitHole browsing sessions.",
-    version="0.1.0"
+    version="0.4.0"
 )
 
 
