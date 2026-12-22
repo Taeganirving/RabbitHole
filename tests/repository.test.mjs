@@ -27,3 +27,9 @@ test('Firefox identity, permission boundary and entry points', () => {
   }
 
 })
+
+test('backend fails closed before importing FastAPI', () => {
+  const source = read('backend/app/main.py')
+  const guard = source.search(/^raise RuntimeError\("RabbitHole experimental backend is disabled\./m)
+  assert.ok(guard >= 0 && guard < source.indexOf('from fastapi import'))
+})

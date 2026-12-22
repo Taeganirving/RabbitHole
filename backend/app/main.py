@@ -1,3 +1,7 @@
+"""Quarantined experimental API. RabbitHole runs entirely in Firefox."""
+
+raise RuntimeError("RabbitHole experimental backend is disabled. The extension runs standalone with local storage; do not deploy this unauthenticated API.")
+
 from fastapi import FastAPI, HTTPException
 
 from app.models.session import Session
