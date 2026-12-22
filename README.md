@@ -145,4 +145,6 @@ Future improvements may include more advanced graph layouts, additional research
 
 ## Built With
 
-Python, TypeScript, React, React
+RabbitHole uses Firefox WebExtensions and the Browser Storage API. The Explorer is built with TypeScript, React, Vite, React Flow, CSS, and Lucide icons.
+
+The experimental backend uses Python and FastAPI.

@@ -89,8 +89,6 @@ async function recordNavigation(tabId, changeInfo, tab) {
       await api.storage.local.set({
         navigationEvents
       });
-
-      console.log("RabbitHole recorded:", event);
     });
 
   await recordingQueue;

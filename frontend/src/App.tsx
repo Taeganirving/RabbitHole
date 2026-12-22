@@ -84,13 +84,6 @@ function GraphAutoFit({
 function App() {
   const { session, sessions, events, connected } = useRabbitHoleData()
 
-  useEffect(() => {
-    console.log("RabbitHole connection:", connected)
-    console.log("Current session:", session)
-    console.log("Recorded events:", events)
-    console.log("Saved RabbitHole sessions:", sessions)
-  }, [connected, session, events, sessions])
-
   // Graph state
 const [nodes, setNodes, onNodesChange] =
   useNodesState<Node>([])
