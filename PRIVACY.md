@@ -1,6 +1,6 @@
 # RabbitHole Privacy Policy
 
-**Last Updated: October 15, 2026**
+**Last Updated: December 22, 2026**
 
 ## 1. Introduction
 
@@ -32,6 +32,8 @@ Users can stop recording through the extension interface.
 
 RabbitHole does not intentionally record browsing navigation outside active sessions.
 
+RabbitHole does not record browsing in private windows.
+
 ## 4. How Information Is Used
 
 Recorded information is used exclusively to provide RabbitHole's core functionality, including:
@@ -46,11 +48,13 @@ RabbitHole does not use recorded information for advertising, profiling, creditw
 
 ## 5. Data Storage and Sharing
 
-RabbitHole stores browsing-session information locally using the browser's extension storage system, such as `chrome.storage.local`.
+RabbitHole stores browsing-session information locally using browser extension storage.
 
 RabbitHole does not require users to create accounts.
 
 RabbitHole does not transmit recorded browsing-session data to developer-operated servers.
+
+The experimental backend is disabled. The extension does not send sessions to it.
 
 RabbitHole does not sell or share recorded browsing-session data with advertisers, data brokers, or other third parties.
 
@@ -81,6 +85,8 @@ RabbitHole does not maintain a separate server-side copy of recorded sessions.
 RabbitHole is designed to minimize unnecessary data collection and transmission.
 
 Recorded session data remains in the browser's local extension storage rather than being uploaded to a remote database.
+
+The popup and background recorder use generic console diagnostics that contain no URLs, page titles, or session data.
 
 Users should be aware that exported JSON files may contain sensitive browsing information and should be stored or shared carefully.
 

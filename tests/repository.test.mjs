@@ -33,3 +33,11 @@ test('backend fails closed before importing FastAPI', () => {
   const guard = source.search(/^raise RuntimeError\("RabbitHole experimental backend is disabled\./m)
   assert.ok(guard >= 0 && guard < source.indexOf('from fastapi import'))
 })
+
+test('diagnostics use only fixed messages', () => {
+  for (const path of ['extension/background.js']) {
+    const source = read(path)
+    assert.doesNotMatch(source, /console\.log\b/)
+    assert.doesNotMatch(source, /console\.\w+\s*\((?!\s*"[^"\n]*"\s*\))/)
+  }
+})

@@ -1,7 +1,8 @@
-
 const api = globalThis.browser ?? globalThis.chrome;
 
-console.log("RabbitHole background script loaded!");
+function reportRecordingFailure() {
+  console.error("RabbitHole recording failed.");
+}
 
 // Track the most recently recorded page in each tab.
 const lastPageByTab = new Map();
@@ -14,7 +15,7 @@ function isWebPage(url) {
 }
 
 async function recordNavigation(tabId, changeInfo, tab) {
-  if (changeInfo.status !== "complete") {
+  if (tab.incognito || changeInfo.status !== "complete") {
     return;
   }
 
@@ -68,7 +69,7 @@ async function recordNavigation(tabId, changeInfo, tab) {
 
   // Serialize writes so multiple tabs don't overwrite each other.
   recordingQueue = recordingQueue
-    .catch(console.error)
+    .catch(reportRecordingFailure)
     .then(async () => {
       const { navigationEvents = [], currentSession: latestSession } =
         await api.storage.local.get([
@@ -96,7 +97,7 @@ async function recordNavigation(tabId, changeInfo, tab) {
 
 // Capture completed navigation in regular browser tabs.
 api.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  recordNavigation(tabId, changeInfo, tab).catch(console.error);
+  return recordNavigation(tabId, changeInfo, tab).catch(reportRecordingFailure);
 });
 
 // Forget tab history when a tab closes.
