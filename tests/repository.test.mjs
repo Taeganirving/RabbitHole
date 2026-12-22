@@ -19,13 +19,16 @@ test('Firefox identity, permission boundary and entry points', () => {
   assert.deepEqual(manifest.permissions, ['storage', 'tabs'])
   assert.equal(manifest.action.default_popup, 'popup.html')
   assert.deepEqual(manifest.background.scripts, ['background.js'])
+  assert.deepEqual(Object.keys(manifest.icons), ['16', '32', '48', '96', '128'])
+  assert.deepEqual(Object.keys(manifest.action.default_icon), ['16', '32', '48'])
   for (const path of [
     manifest.action.default_popup, ...manifest.background.scripts,
-    'explorer/index.html'
+    'explorer/index.html',
+    ...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon)
   ]) {
     assert.ok(statSync('extension/' + path).isFile(), path)
   }
-
+  assert.equal(read('assets/icon.svg'), read('extension/icons/icon.svg'))
 })
 
 test('backend fails closed before importing FastAPI', () => {
