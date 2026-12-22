@@ -94,12 +94,37 @@ startButton.addEventListener("click", async () => {
 
     await updatePopup();
 
-  } catch (error) {
-    console.error("RabbitHole session error:", error);
-    status.textContent = "Could not update session.";
+  } catch {
+    console.error("RabbitHole session update failed.");
+    status.textContent = "Could not update session. Reopen the popup and retry.";
   } finally {
     startButton.disabled = false;
   }
 });
 
-updatePopup();
+const openExplorerButton = document.getElementById("open-explorer");
+openExplorerButton.addEventListener("click", async () => {
+  openExplorerButton.disabled = true;
+  try {
+    const url = api.runtime.getURL('explorer/index.html');
+    try {
+      const tabs = await api.tabs.query({ currentWindow: true });
+      const match = tabs.find(tab => tab.url === url && tab.id != null);
+      if (match) {
+        await api.tabs.update(match.id, { active: true });
+        return;
+      }
+    } catch {
+      // Query unavailable or tab closed during activation.
+    }
+    await api.tabs.create({ url });
+  } catch {
+    status.textContent = "Could not open Explorer. Reopen the popup and retry.";
+  } finally {
+    openExplorerButton.disabled = false;
+  }
+});
+
+updatePopup().catch(() => {
+  status.textContent = "Could not load session. Reopen the popup and retry.";
+});

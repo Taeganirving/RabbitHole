@@ -75,3 +75,20 @@ button:hover {
   color: #9ba8c2;
   font-size: 12px;
 }
+
+#open-explorer {
+  min-height: 44px;
+  margin-top: 8px;
+  background: #101726;
+  border: 1px solid #32e6ff;
+  color: #32e6ff;
+}
+
+#open-explorer:hover {
+  background: #193348;
+}
+
+#open-explorer:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}

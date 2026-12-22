@@ -35,7 +35,7 @@ test('backend fails closed before importing FastAPI', () => {
 })
 
 test('diagnostics use only fixed messages', () => {
-  for (const path of ['extension/background.js']) {
+  for (const path of ['extension/background.js', 'extension/popup.js']) {
     const source = read(path)
     assert.doesNotMatch(source, /console\.log\b/)
     assert.doesNotMatch(source, /console\.\w+\s*\((?!\s*"[^"\n]*"\s*\))/)
