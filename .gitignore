@@ -35,3 +35,6 @@ build/
 
 # VS Code
 .vscode/
+
+RabbitHole-v*.zip
+coverage/

@@ -6,7 +6,7 @@ const read = path => readFileSync(path, 'utf8')
 const manifest = JSON.parse(read('extension/manifest.json'))
 
 test('removed artifacts and LICENSE are absent', () => {
-  for (const path of ['backend/rabbithole.db', 'LICENSE']) {
+  for (const path of ['backend/rabbithole.db', 'RabbitHole-v0.3.1.zip', 'LICENSE']) {
     assert.equal(existsSync(path), false, path)
   }
 })
