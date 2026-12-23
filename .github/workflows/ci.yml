@@ -1,0 +1,43 @@
+name: RabbitHole checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
+      - run: node --test tests/*.test.mjs
+      - run: npm run build
+        working-directory: frontend
+      - name: Check manifest and entry points
+        run: |
+          node --input-type=commonjs <<'NODE'
+          const fs = require("node:fs");
+          const manifest = JSON.parse(fs.readFileSync("extension/manifest.json", "utf8"));
+          if (manifest.manifest_version !== 3) throw Error("Expected MV3");
+          for (const path of [
+            manifest.action.default_popup,
+            ...manifest.background.scripts,
+            "explorer/index.html",
+            ...Object.values(manifest.icons ?? {}),
+            ...Object.values(manifest.action.default_icon ?? {})
+          ]) {
+            if (!fs.statSync("extension/" + path).isFile()) throw Error(path);
+          }
+          NODE
+      - name: Detect changed, removed or new Explorer assets
+        run: |
+          changes=$(git status --porcelain --untracked-files=all -- extension/explorer)
+          echo "$changes"
+          test -z "$changes"
