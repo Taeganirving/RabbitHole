@@ -35,12 +35,13 @@ import {
   PanelLeftOpen,
 } from 'lucide-react'
 import RabbitNode from './components/RabbitNode'
-import AppearanceStudio, {
+import AppearanceStudio from './components/AppearanceStudio'
+import {
   backgroundColors,
   defaultAppearance,
   paletteColors,
   type AppearanceSettings,
-} from './components/AppearanceStudio'
+} from './appearance'
 
 import '@xyflow/react/dist/style.css'
 import './App.css'
